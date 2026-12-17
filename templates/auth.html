@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block body %}
+<main class="auth">
+  <section class="hero">
+    <div class="brand"><span class="logo">D</span> DocMind</div>
+    <h1>Ask your documents anything.</h1>
+    <p>Upload PDFs, Word files or notes and get answers with the exact page they came from.</p>
+    <ul>
+      <li>Answers grounded in your files</li>
+      <li>Source pages you can check</li>
+      <li>Private to your account</li>
+    </ul>
+  </section>
+  <section class="panel">
+    <form method="post" class="card">
+      <h2>{{ "Create account" if mode == "register" else "Welcome back" }}</h2>
+      {% if error %}<p class="alert">{{ error }}</p>{% endif %}
+      <input type="hidden" name="csrf" value="{{ session.csrf }}">
+      {% if mode == "register" %}
+        <label>Name <input name="name" required autocomplete="name"></label>
+      {% endif %}
+      <label>Email <input type="email" name="email" required autocomplete="email"></label>
+      <label>Password <input type="password" name="password" required minlength="8"></label>
+      <button class="primary">{{ "Sign up" if mode == "register" else "Log in" }}</button>
+      <p class="muted">
+        {% if mode == "register" %}Have an account? <a href="{{ url_for('login') }}">Log in</a>
+        {% else %}New here? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}
+      </p>
+    </form>
+  </section>
+</main>
+{% endblock %}

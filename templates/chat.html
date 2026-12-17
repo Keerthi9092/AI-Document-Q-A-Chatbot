@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app">
+  <aside id="sidebar">
+    <div class="brand"><span class="logo">D</span> DocMind</div>
+    <label id="drop" class="drop" tabindex="0">
+      <strong>+ Upload document</strong>
+      <span>PDF, DOCX or TXT · max 10 MB</span>
+      <input id="file" type="file" accept=".pdf,.docx,.txt" hidden>
+    </label>
+    <p class="label">Your documents</p>
+    <ul id="docs"></ul>
+    <div class="account">
+      <span>{{ user.name }}</span>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf" value="{{ session.csrf }}">
+        <button class="link">Log out</button>
+      </form>
+    </div>
+  </aside>
+  <main class="chat">
+    <header>
+      <button id="menu" class="link" aria-label="Show documents">☰</button>
+      <h2 id="scope">All documents</h2>
+      <button id="clear" class="link">Clear chat</button>
+    </header>
+    <div id="messages" aria-live="polite"></div>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <form id="ask">
+      <textarea id="question" rows="1" maxlength="1000" placeholder="Ask a question…"></textarea>
+      <button class="primary" id="send">Ask</button>
+    </form>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% endblock %}
