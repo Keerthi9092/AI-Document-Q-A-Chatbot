@@ -65,7 +65,9 @@ def login_required(view):
 
 
 def create_app(config=None):
-    app = Flask(__name__)
+    # Vercel only allows writing to /tmp.
+    on_vercel = bool(os.getenv("VERCEL"))
+    app = Flask(__name__, instance_path="/tmp/instance" if on_vercel else None)
     app.config.update(
         SECRET_KEY=os.getenv("SECRET_KEY") or secrets.token_hex(32),
         SQLALCHEMY_DATABASE_URI=os.getenv("DATABASE_URL") or "sqlite:///docmind.db",
@@ -220,5 +222,7 @@ def create_app(config=None):
     return app
 
 
+app = create_app()  # Vercel looks for this top-level "app"
+
 if __name__ == "__main__":
-    create_app().run(debug=os.getenv("FLASK_DEBUG") == "1")
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
